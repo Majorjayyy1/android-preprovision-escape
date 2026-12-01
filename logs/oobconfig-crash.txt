@@ -1,0 +1,48 @@
+# Device Setup (com.google.android.apps.work.oobconfig) crash loop
+# Source: ticket 438558569, Pixel 9 Pro, BP2A.250805.005, logcat 08-13
+# The crash repeats on each restart of the service; one full instance is shown,
+# followed by the lines where ActivityManager gives up.
+
+08-13 11:47:15.765  1383  5976 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.apps.work.oobconfig; callingUid: 10185; uidState: BFGS; uidBFSL: [BFSL]; intent: Intent { xflg=0x4 cmp=com.google.android.apps.work.oobconfig/.ForegroundService }; code:PROC_STATE_BFGS; tempAllowListReason:<,reasonCode:SYSTEM_ALLOW_LISTED,duration:9223372036854775807,callingUid:-1>; allowWiu:-1; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+08-13 11:47:15.782  1383  4298 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.google.android.apps.work.oobconfig/.ForegroundService
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: FATAL EXCEPTION: main
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: Process: com.google.android.apps.work.oobconfig, PID: 5797
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: java.lang.RuntimeException: Unable to start service com.google.android.apps.work.oobconfig.ForegroundService@ed71c1c with Intent { xflg=0x4 cmp=com.google.android.apps.work.oobconfig/.ForegroundService }: android.app.MissingForegroundServiceTypeException: Starting FGS without a type callerApp=ProcessRecord{f6f0095 5797:com.google.android.apps.work.oobconfig/u0a185} targetSDK=35
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: 	at android.app.ActivityThread.handleServiceArgs(ActivityThread.java:5471)
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleServiceArgs(Unknown Source:0)
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2647)
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: Caused by: android.app.MissingForegroundServiceTypeException: Starting FGS without a type callerApp=ProcessRecord{f6f0095 5797:com.google.android.apps.work.oobconfig/u0a185} targetSDK=35
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: 	at android.app.MissingForegroundServiceTypeException$1.createFromParcel(MissingForegroundServiceTypeException.java:53)
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: 	at android.app.MissingForegroundServiceTypeException$1.createFromParcel(MissingForegroundServiceTypeException.java:49)
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: 	at android.os.Parcel.readParcelableInternal(Parcel.java:5215)
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: 	at android.os.Parcel.readParcelable(Parcel.java:5197)
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3335)
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: 	at android.os.Parcel.createException(Parcel.java:3324)
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: 	at android.os.Parcel.readException(Parcel.java:3307)
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: 	at android.os.Parcel.readException(Parcel.java:3249)
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: 	at android.app.IActivityManager$Stub$Proxy.setServiceForeground(IActivityManager.java:7274)
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: 	at android.app.Service.startForeground(Service.java:776)
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: 	at com.google.android.apps.work.oobconfig.ForegroundService.onStartCommand(ForegroundService.java:50)
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: 	at android.app.ActivityThread.handleServiceArgs(ActivityThread.java:5453)
+08-13 11:47:15.786  5797  5797 E AndroidRuntime: 	... 9 more
+08-13 11:47:15.791  1383 13594 I DropBoxManagerService: add tag=system_app_crash isTagEnabled=true flags=0x2
+08-13 11:47:15.872  1383  4298 I ActivityManager: Process com.google.android.apps.work.oobconfig (pid 5797) has died: vis FGS
+08-13 11:47:15.875  1383  4298 W ActivityManager: Scheduling restart of crashed service com.google.android.apps.work.oobconfig/.NetworkJobService in 1000ms for connection
+08-13 11:47:15.875  1383  4298 W ActivityManager: Scheduling restart of crashed service com.google.android.apps.work.oobconfig/.ForegroundService in 10999ms for start-requested
+08-13 11:47:15.875  1383  4298 W ActivityManager: Scheduling restart of crashed service com.google.android.apps.work.oobconfig/.ProvisioningDataService in 20999ms for connection
+08-13 11:47:15.935  1383  1585 I ActivityManager: Start proc 13596:com.google.android.apps.work.oobconfig/u0a185 for service {com.google.android.apps.work.oobconfig/com.google.android.apps.work.oobconfig.ProvisioningDataService}
+
+# Second instance (PID 13596) throws the identical exception at 11:47:16.114, then:
+
+08-13 11:47:16.120  1383 13619 I DropBoxManagerService: add tag=system_app_crash isTagEnabled=true flags=0x2
+08-13 11:47:16.123  1383  2685 W ActivityManager: Process com.google.android.apps.work.oobconfig has crashed too many times, killing! Reason: crashed quickly
+08-13 11:47:16.124  1383  2685 I ActivityManager: Killing 13596:com.google.android.apps.work.oobconfig/u0a185 (adj 0): crash
+08-13 11:47:16.134  1383  1383 E JobServiceContext: Binding died for com.google.android.apps.work.oobconfig but no running job on this context
+08-13 11:47:16.177  1383  3881 V ActivityManager: Got obituary of 13596:com.google.android.apps.work.oobconfig
